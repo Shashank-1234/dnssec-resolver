@@ -1,0 +1,68 @@
+{
+  "classification": {
+    "numerator": 30,
+    "denominator": 32,
+    "percent": 93.75
+  },
+  "bogus_rejection": {
+    "numerator": 26,
+    "denominator": 26,
+    "percent": 100.0
+  },
+  "false_acceptance": {
+    "numerator": 0,
+    "denominator": 26,
+    "percent": 0.0
+  },
+  "false_rejection": {
+    "numerator": 2,
+    "denominator": 6,
+    "percent": 33.333333333333336
+  },
+  "types": {
+    "numerator": 7,
+    "denominator": 7,
+    "percent": 100.0
+  },
+  "fault_recovery": {
+    "iterative": {
+      "numerator": 50,
+      "denominator": 50,
+      "percent": 100.0
+    },
+    "validating": {
+      "numerator": 50,
+      "denominator": 50,
+      "percent": 100.0
+    }
+  },
+  "fault_detection": {
+    "iterative": {
+      "numerator": 60,
+      "denominator": 60,
+      "percent": 100.0
+    },
+    "validating": {
+      "numerator": 60,
+      "denominator": 60,
+      "percent": 100.0
+    }
+  },
+  "performance": {
+    "iterative": {
+      "successes": 50,
+      "attempts": 50,
+      "median_ms": 0.5101665010442957,
+      "p95_ms": 0.5894999776501209,
+      "median_queries": 2.0
+    },
+    "validating": {
+      "successes": 50,
+      "attempts": 50,
+      "median_ms": 1.4177289995132014,
+      "p95_ms": 1.7176249821204692,
+      "median_queries": 4.0
+    },
+    "median_validation_overhead_ms": 0.9075624984689057
+  }
+}

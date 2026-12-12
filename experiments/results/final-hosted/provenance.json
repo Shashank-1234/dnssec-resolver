@@ -1,0 +1,19 @@
+{
+  "measured_commit": "2e2ca77c23a7a619b828e1419899c38739f66ebe",
+  "code_note": "The final amendment adds only reports and resume documentation; resolver and experiment code are identical to this measured revision.",
+  "run_id": 48924531312,
+  "run_url": "https://github.com/Shashank-1234/dnssec-resolver/actions/runs/48924531312",
+  "artifact_id": 16595517414,
+  "artifact_url": "https://github.com/Shashank-1234/dnssec-resolver/actions/runs/48924531312/artifacts/16595517414",
+  "artifact_sha256": "bcd7b2b161983e9421ad1a27f801e77bcb100b7b570b557ed66c82bc536f2587",
+  "artifact_expires": "2027-03-12T03:20:34Z",
+  "exact_agreement": {
+    "numerator": 703,
+    "denominator": 735,
+    "percent": 95.64625850340136
+  },
+  "protocol_structure": {
+    "numerator": 721,
+    "denominator": 735
+  }
+}

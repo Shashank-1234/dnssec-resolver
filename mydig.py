@@ -1,8 +1,8 @@
 import sys
 import time
-import random
 from datetime import datetime
 
+import dns.name
 import dns.message
 import dns.query
 import dns.rdatatype
@@ -30,115 +30,112 @@ ROOT_SERVERS = [
 TIMEOUT = 3.0
 
 
+class ResolutionError(Exception):
+    pass
+
+
+class NXDomain(ResolutionError):
+    pass
+
+
 def send_query(domain, rdtype, server_ip):
     query = dns.message.make_query(domain, rdtype)
     query.flags &= ~dns.flags.RD
-    return dns.query.udp(query, server_ip, timeout=TIMEOUT)
-
-
-def get_glue_ips(response):
-    ips = []
-    for rrset in response.additional:
-        if rrset.rdtype == dns.rdatatype.A:
-            ips.extend([rr.address for rr in rrset])
-    return ips
+    response = dns.query.udp(query, server_ip, timeout=TIMEOUT)
+    if response.flags & dns.flags.TC:
+        response = dns.query.tcp(query, server_ip, timeout=TIMEOUT)
+    return response
 
 
 def get_ns_names(response):
-    names = []
-    for rrset in response.authority:
-        if rrset.rdtype == dns.rdatatype.NS:
-            names.extend([str(rr.target) for rr in rrset])
-    return names
+    return [str(rr.target) for rrset in response.authority
+            if rrset.rdtype == dns.rdatatype.NS for rr in rrset]
 
 
+def get_glue_ips(response, parent_zone=None):
+    # Glue must name an advertised NS and lie in the responding parent's zone.
+    # In particular, root referrals may bootstrap .com via gtld-servers.net.
+    referrals = [rrset for rrset in response.authority
+                 if rrset.rdtype == dns.rdatatype.NS]
+    names = {rr.target for rrset in referrals for rr in rrset
+             if rr.target.is_subdomain(parent_zone if parent_zone is not None else rrset.name)}
+    return [rr.address for rrset in response.additional
+            if rrset.rdtype == dns.rdatatype.A and rrset.name in names
+            for rr in rrset]
 
-# iterative DNS resolution: Root -> TLD -> Authoritative
+
+# No cache: every resolution starts at a root. The shared visit set also bounds
+# missing-glue recursion. Include qtype so NS address lookups do not collide.
 def resolve(domain, record_type, _visited=None):
-
-    domain = domain.rstrip('.') + '.'
+    domain = dns.name.from_text(domain).to_text()
     rdtype = dns.rdatatype.from_text(record_type) if isinstance(record_type, str) else record_type
-    
-    if _visited is None:
-        _visited = set()
-    
-    start_time = time.time()
+    visited = set() if _visited is None else _visited
+    start = time.perf_counter()
+    answers, current, servers = [], domain, ROOT_SERVERS[:]
+    aliases = set()
+    zone = dns.name.root
     msg_size = 0
-    answers = []
-    current = domain
-    servers = ROOT_SERVERS[:]
-    # random.shuffle(servers)
-    
-    while True:
+    for _ in range(128):
         response = None
-        
         for ip in servers:
-            if (current, ip) in _visited:
+            token = (current, rdtype, ip)
+            if token in visited:
                 continue
-            _visited.add((current, ip))
-            
+            visited.add(token)
             try:
-                response = send_query(current, rdtype, ip)
-                msg_size = len(response.to_wire())
-
+                candidate = send_query(current, rdtype, ip)
+                if candidate.rcode() not in (dns.rcode.NOERROR, dns.rcode.NXDOMAIN):
+                    continue
+                response = candidate
                 break
-            except (dns.exception.Timeout, OSError):
+            except (dns.exception.DNSException, OSError):
                 continue
-        
-        if not response:
-            raise Exception(f"All servers failed for {current}")
-        
+        if response is None:
+            raise ResolutionError(f"All servers failed for {current}")
+        msg_size = len(response.to_wire())
         if response.rcode() == dns.rcode.NXDOMAIN:
-            if answers:
-                return answers, int((time.time() - start_time) * 1000), msg_size
-            raise Exception(f"NXDOMAIN: {current}")
-        
-        if response.rcode() != dns.rcode.NOERROR:
-            raise Exception(f"DNS error: {dns.rcode.to_text(response.rcode())}")
-        
-
-        if response.answer:
-            for rrset in response.answer:
-                answers.append(rrset)
-
-                if rrset.rdtype == dns.rdatatype.CNAME and rdtype != dns.rdatatype.CNAME:
-                    current = str(rrset[0].target)
-                    servers = ROOT_SERVERS
-                    # random.shuffle(servers)
-                    break
-            else:
-                return answers, int((time.time() - start_time) * 1000), msg_size
+            if not response.flags & dns.flags.AA:
+                raise ResolutionError("Non-authoritative NXDOMAIN")
+            raise NXDomain(current)
+        qname = dns.name.from_text(current)
+        terminal = next((rr for rr in response.answer
+                         if rr.name == qname and rr.rdtype == rdtype), None)
+        if terminal is not None and response.flags & dns.flags.AA:
+            answers.append(terminal)
+            return answers, (time.perf_counter() - start) * 1000, msg_size
+        cname = next((rr for rr in response.answer
+                      if rr.name == qname and rr.rdtype == dns.rdatatype.CNAME), None)
+        if cname is not None and response.flags & dns.flags.AA:
+            if current in aliases:
+                raise ResolutionError("CNAME loop")
+            aliases.add(current)
+            answers.append(cname)
+            current = str(cname[0].target)
+            servers, zone = ROOT_SERVERS[:], dns.name.root
             continue
-        
-        if response.authority:
-            glue = get_glue_ips(response)
-            if glue:
-                servers = glue
-                continue
-            
-            # no glue, resolve
-            for ns in get_ns_names(response):
-                if ns == current:
-                    continue
+        if response.flags & dns.flags.AA and any(
+                rr.rdtype == dns.rdatatype.SOA and qname.is_subdomain(rr.name)
+                for rr in response.authority):
+            return answers, (time.perf_counter() - start) * 1000, msg_size
+        referral = next((rr for rr in response.authority
+                         if rr.rdtype == dns.rdatatype.NS
+                         and qname.is_subdomain(rr.name)
+                         and rr.name.is_subdomain(zone) and rr.name != zone), None)
+        if referral is None:
+            raise ResolutionError("No progressing referral or authoritative answer")
+        servers = get_glue_ips(response, zone)
+        zone = referral.name
+        if not servers:
+            for ns in referral:
                 try:
-                    ans, i, j = resolve(ns, "A", _visited)
-                    ips = []
-                    for rrset in ans:
-                        if rrset.rdtype == dns.rdatatype.A:
-                            ips.extend([r.address for r in rrset])
-
-                    if ips:
-                        servers = ips
-                        break
-                except:
+                    resolved, _, _ = resolve(str(ns.target), "A", visited)
+                    servers.extend(r.address for rr in resolved
+                                   if rr.rdtype == dns.rdatatype.A for r in rr)
+                except (ResolutionError, dns.exception.DNSException, OSError):
                     continue
-            else:
-                if any(rr.rdtype == dns.rdatatype.SOA for rr in response.authority):
-                    return answers, int((time.time() - start_time) * 1000), msg_size
-                raise Exception(f"Cannot resolve NS for {current}")
-            continue
-        
-        raise Exception(f"Unexpected response")
+        if not servers:
+            raise ResolutionError(f"Cannot resolve NS for {current}")
+    raise ResolutionError("Resolution hop limit exceeded")
 
 
 def print_results(domain, record_type, answers, elapsed_ms, msg_size):

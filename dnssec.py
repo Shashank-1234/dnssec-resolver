@@ -9,6 +9,8 @@ import dns.rcode
 import dns.dnssec
 import dns.name
 import dns.flags
+import dns.rrset
+import dns.exception
 
 from mydig import resolve as mydig_resolve, ROOT_SERVERS, get_glue_ips
 
@@ -39,7 +41,9 @@ def query_any(servers, qname, rdtype):
             q = dns.message.make_query(qname, rdtype, want_dnssec=True)
             q.flags &= ~dns.flags.RD
             resp = dns.query.udp(q, ns, timeout=TIMEOUT)
-            if resp:
+            if resp.flags & dns.flags.TC:
+                resp = dns.query.tcp(q, ns, timeout=TIMEOUT)
+            if resp.rcode() in (dns.rcode.NOERROR, dns.rcode.NXDOMAIN):
                 return resp
         except Exception:
             continue
@@ -63,8 +67,20 @@ def get_rrsig(resp, section, covered_type, owner):
 
 
 def validate_rrset(rrset, rrsig, trusted_dnskeys):
-    signer = rrsig[0].signer
-    dns.dnssec.validate(rrset, rrsig, {signer: trusted_dnskeys})
+    if not rrset or not rrsig or not trusted_dnskeys:
+        raise dns.dnssec.ValidationFailure("Missing signed data or trusted keys")
+    zone = trusted_dnskeys.name
+    if not rrset.name.is_subdomain(zone):
+        raise dns.dnssec.ValidationFailure("RRset outside authenticated zone")
+    signatures = dns.rrset.RRset(rrsig.name, rrsig.rdclass, rrsig.rdtype)
+    for sig in rrsig:
+        # Wildcard expansion requires an additional denial proof; fail closed.
+        if (sig.signer == zone and sig.type_covered == rrset.rdtype
+                and sig.labels == len(rrset.name.labels) - 1):
+            signatures.add(sig, rrsig.ttl)
+    if not signatures:
+        raise dns.dnssec.ValidationFailure("Wrong signer or unsupported wildcard")
+    dns.dnssec.validate(rrset, signatures, {zone: trusted_dnskeys})
 
 
 def resolve_ns_hostname(hostname):
@@ -82,32 +98,84 @@ def ds_tuple(ds):
     return (ds.key_tag, ds.algorithm, ds.digest_type, ds.digest)
 
 
-def validate_nsec_nxdomain(resp, trusted_dnskeys):
-    validated_any = False
-    
+def nsec_types(record):
+    return {window * 256 + index * 8 + bit
+            for window, bitmap in record.windows
+            for index, value in enumerate(bitmap)
+            for bit in range(8) if value & (0x80 >> bit)}
+
+
+def signed_nsec(resp, keys):
+    records = []
     for rrset in resp.authority:
-        if rrset.rdtype == dns.rdatatype.SOA:
-            rrsig = get_rrsig(resp, "authority", dns.rdatatype.SOA, rrset.name)
-            if rrsig:
-                try:
-                    validate_rrset(rrset, rrsig, trusted_dnskeys)
-                except Exception:
-                    return False
-            break
-    
-    for rrset in resp.authority:
-        if rrset.rdtype not in [dns.rdatatype.NSEC, dns.rdatatype.NSEC3]:
+        if rrset.rdtype != dns.rdatatype.NSEC:
             continue
-        rrsig = get_rrsig(resp, "authority", rrset.rdtype, rrset.name)
-        if not rrsig:
-            continue
+        sig = get_rrsig(resp, "authority", rrset.rdtype, rrset.name)
         try:
-            validate_rrset(rrset, rrsig, trusted_dnskeys)
-            validated_any = True
-        except Exception:
+            validate_rrset(rrset, sig, keys)
+            if all(r.next.is_subdomain(keys.name) for r in rrset):
+                records.append(rrset)
+        except dns.exception.DNSException:
             continue
-    
-    return validated_any
+    return records
+
+
+def nsec_covers(rrset, name):
+    owner, end = rrset.name.canonicalize(), rrset[0].next.canonicalize()
+    name = name.canonicalize()
+    if owner == end:
+        return name != owner
+    return owner < name < end if owner < end else name > owner or name < end
+
+
+def validate_no_ds(resp, keys, child):
+    # Exact NSEC proof at a delegation. NSEC3/opt-out is deliberately unsupported.
+    for rrset in signed_nsec(resp, keys):
+        if rrset.name == child:
+            types = nsec_types(rrset[0])
+            return (dns.rdatatype.NS in types and dns.rdatatype.DS not in types
+                    and dns.rdatatype.SOA not in types)
+    return False
+
+
+def validate_nsec_nxdomain(resp, trusted_dnskeys):
+    if not resp.question or resp.rcode() != dns.rcode.NXDOMAIN:
+        return False
+    qname = resp.question[0].name
+    zone = trusted_dnskeys.name
+    if not qname.is_subdomain(zone) or qname == zone:
+        return False
+    soa = get_rrset(resp, "authority", dns.rdatatype.SOA, zone)
+    try:
+        validate_rrset(soa, get_rrsig(resp, "authority", dns.rdatatype.SOA, zone),
+                       trusted_dnskeys)
+    except dns.exception.DNSException:
+        return False
+    records = signed_nsec(resp, trusted_dnskeys)
+    # Do not cross a delegation or a DNAME, or assert NXDOMAIN for an existing
+    # owner / empty nonterminal. This is conservative NSEC-only validation.
+    for rr in records:
+        types = nsec_types(rr[0])
+        if rr.name.is_subdomain(qname) or rr[0].next.is_subdomain(qname):
+            return False
+        if qname.is_subdomain(rr.name) and rr.name != zone and (
+                dns.rdatatype.DNAME in types or
+                (dns.rdatatype.NS in types and dns.rdatatype.SOA not in types)):
+            return False
+    # NSEC endpoints also establish empty nonterminals at their ancestors.
+    existing = {zone}
+    for rr in records:
+        for endpoint in (rr.name, rr[0].next):
+            while endpoint.is_subdomain(zone):
+                existing.add(endpoint)
+                if endpoint == zone:
+                    break
+                endpoint = endpoint.parent()
+    ancestors = [name for name in existing if qname.is_subdomain(name)]
+    closest = max(ancestors, key=lambda n: len(n.labels))
+    wildcard = dns.name.from_text("*", closest)
+    return (any(nsec_covers(rr, qname) for rr in records)
+            and any(nsec_covers(rr, wildcard) for rr in records))
 
 
 def matches_root_anchor(dnskey):
@@ -130,6 +198,8 @@ def verify_root_dnskeys(servers):
             q = dns.message.make_query(".", dns.rdatatype.DNSKEY, want_dnssec=True)
             q.flags &= ~dns.flags.RD
             resp = dns.query.udp(q, ns, timeout=TIMEOUT)
+            if resp.flags & dns.flags.TC:
+                resp = dns.query.tcp(q, ns, timeout=TIMEOUT)
         except Exception:
             continue
         if not resp:
@@ -144,7 +214,12 @@ def verify_root_dnskeys(servers):
             continue
 
         try:
-            validate_rrset(dnskey_rrset, rrsig, dnskey_rrset)
+            matching = dns.rrset.RRset(dnskey_rrset.name, dnskey_rrset.rdclass,
+                                       dnskey_rrset.rdtype)
+            for key in dnskey_rrset:
+                if matches_root_anchor(key):
+                    matching.add(key, dnskey_rrset.ttl)
+            validate_rrset(dnskey_rrset, rrsig, matching)
             log("root", "verified DNSKEY")
             return dnskey_rrset
         except Exception:
@@ -155,7 +230,7 @@ def verify_root_dnskeys(servers):
 def verify_ds(resp, parent_keys, child_zone):
     ds_rrset = get_rrset(resp, "authority", dns.rdatatype.DS, child_zone)
     if not ds_rrset:
-        return None, NOT_SUPPORTED
+        return None, NOT_SUPPORTED if validate_no_ds(resp, parent_keys, child_zone) else FAILED
 
     ds_rrsig = get_rrsig(resp, "authority", dns.rdatatype.DS, child_zone)
     if not ds_rrsig:
@@ -169,21 +244,23 @@ def verify_ds(resp, parent_keys, child_zone):
         return None, FAILED
 
 
-def ksk_matches_ds(child_zone, dnskey_rrset, ds_rrset):
+def ds_matching_keys(child_zone, dnskey_rrset, ds_rrset):
+    matching = dns.rrset.RRset(child_zone, dnskey_rrset.rdclass, dnskey_rrset.rdtype)
     for key in dnskey_rrset:
-        if key.flags != 257:
+        if not key.flags & 256 or key.protocol != 3:
             continue
         for ds in ds_rrset:
-            alg_name = DIGEST_ALG.get(ds.digest_type)
-            if not alg_name:
-                continue
             try:
-                calc = dns.dnssec.make_ds(child_zone, key, alg_name)
+                calc = dns.dnssec.make_ds(child_zone, key, ds.digest_type)
                 if ds_tuple(calc) == ds_tuple(ds):
-                    return True
-            except Exception:
+                    matching.add(key, dnskey_rrset.ttl)
+            except (dns.exception.DNSException, ValueError):
                 continue
-    return False
+    return matching
+
+
+def ksk_matches_ds(child_zone, dnskey_rrset, ds_rrset):
+    return bool(ds_matching_keys(child_zone, dnskey_rrset, ds_rrset))
 
 
 def fetch_child_dnskeys(child_zone, servers, ds_rrset):
@@ -200,16 +277,22 @@ def fetch_child_dnskeys(child_zone, servers, ds_rrset):
         return None
 
     try:
-        validate_rrset(dnskey_rrset, rrsig, dnskey_rrset)
+        validate_rrset(dnskey_rrset, rrsig,
+                       ds_matching_keys(child_zone, dnskey_rrset, ds_rrset))
         log("zone", f"verified DNSKEY for {child_zone}")
         return dnskey_rrset
     except Exception:
         return None
 
-def verify_trust_chain(domain):
+def verify_trust_chain(domain, _aliases=None):
     if not domain.endswith("."):
         domain += "."
 
+    aliases = set() if _aliases is None else _aliases
+    canonical = dns.name.from_text(domain).canonicalize()
+    if canonical in aliases or len(aliases) >= 32:
+        return None, FAILED
+    aliases.add(canonical)
     log("start", f"DNSSEC resolution for {domain}")
 
     servers = ROOT_SERVERS
@@ -218,14 +301,14 @@ def verify_trust_chain(domain):
     if not trusted_dnskeys:
         return None, FAILED
 
-    while True:
+    for _ in range(128):
         resp = query_any(servers, domain, dns.rdatatype.A)
         if not resp:
             return None, FAILED
 
         if resp.rcode() == dns.rcode.NXDOMAIN:
             if validate_nsec_nxdomain(resp, trusted_dnskeys):
-                log("nxdomain", "verified NSEC/NSEC3 denial")
+                log("nxdomain", "verified NSEC denial")
                 return None, NXDOMAIN
             return None, FAILED
 
@@ -252,7 +335,7 @@ def verify_trust_chain(domain):
                 try:
                     validate_rrset(cname_rrset, rrsig, trusted_dnskeys)
                     log("answer", "verified CNAME, following target")
-                    return verify_trust_chain(str(cname_rrset[0].target))
+                    return verify_trust_chain(str(cname_rrset[0].target), aliases)
                 except Exception:
                     return None, FAILED
 
@@ -261,6 +344,10 @@ def verify_trust_chain(domain):
             return None, FAILED
 
         child_zone = ns_rrset.name
+        if (child_zone == trusted_dnskeys.name
+                or not child_zone.is_subdomain(trusted_dnskeys.name)
+                or not dns.name.from_text(domain).is_subdomain(child_zone)):
+            return None, FAILED
 
         ds_rrset, status = verify_ds(resp, trusted_dnskeys, child_zone)
         if status == NOT_SUPPORTED:
@@ -269,7 +356,7 @@ def verify_trust_chain(domain):
         if status != "ok":
             return None, FAILED
 
-        next_servers = get_glue_ips(resp)
+        next_servers = get_glue_ips(resp, trusted_dnskeys.name)
         if not next_servers:
             for ns_rr in ns_rrset:
                 next_servers = resolve_ns_hostname(str(ns_rr.target))
@@ -284,6 +371,7 @@ def verify_trust_chain(domain):
 
         trusted_dnskeys = child_dnskeys
         servers = next_servers
+    return None, FAILED
 
 
 def main():

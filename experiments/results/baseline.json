@@ -1,0 +1,314 @@
+{
+  "source": "330283e3af06e9dbaf77fa46a1824cfb21c49c0c; supplied checkout",
+  "source_sha256": {
+    "mydig.py": "22938f161ac42605268e685a1e3215263d99e65848ea9b1d09c32f6b1bea5b71",
+    "dnssec.py": "149de5ceb7fce91487f1e3825a128d122f5dace47b6c1e2bad3a45df36695152"
+  },
+  "security": [
+    {
+      "case": "signed",
+      "expected": "verified",
+      "actual": "verified",
+      "category": "signed",
+      "correct": true,
+      "queries": 4,
+      "error": null
+    },
+    {
+      "case": "unsigned_nsec",
+      "expected": "not_supported",
+      "actual": "not_supported",
+      "category": "unsigned",
+      "correct": true,
+      "queries": 2,
+      "error": null
+    },
+    {
+      "case": "unsigned_nsec3",
+      "expected": "not_supported",
+      "actual": "not_supported",
+      "category": "unsigned",
+      "correct": true,
+      "queries": 2,
+      "error": null
+    },
+    {
+      "case": "expired",
+      "expected": "failed",
+      "actual": "failed",
+      "category": "bogus",
+      "correct": true,
+      "queries": 4,
+      "error": null
+    },
+    {
+      "case": "future_signature",
+      "expected": "failed",
+      "actual": "failed",
+      "category": "bogus",
+      "correct": true,
+      "queries": 4,
+      "error": null
+    },
+    {
+      "case": "tampered_address",
+      "expected": "failed",
+      "actual": "failed",
+      "category": "bogus",
+      "correct": true,
+      "queries": 4,
+      "error": null
+    },
+    {
+      "case": "missing_answer_sig",
+      "expected": "failed",
+      "actual": "failed",
+      "category": "bogus",
+      "correct": true,
+      "queries": 4,
+      "error": null
+    },
+    {
+      "case": "ds_mismatch",
+      "expected": "failed",
+      "actual": "failed",
+      "category": "bogus",
+      "correct": true,
+      "queries": 3,
+      "error": null
+    },
+    {
+      "case": "untrusted_child_signer",
+      "expected": "failed",
+      "actual": "verified",
+      "category": "bogus",
+      "correct": false,
+      "queries": 4,
+      "error": null
+    },
+    {
+      "case": "untrusted_root_signer",
+      "expected": "failed",
+      "actual": "verified",
+      "category": "bogus",
+      "correct": false,
+      "queries": 4,
+      "error": null
+    },
+    {
+      "case": "tampered_ds",
+      "expected": "failed",
+      "actual": "failed",
+      "category": "bogus",
+      "correct": true,
+      "queries": 2,
+      "error": null
+    },
+    {
+      "case": "missing_ds_sig",
+      "expected": "failed",
+      "actual": "failed",
+      "category": "bogus",
+      "correct": true,
+      "queries": 2,
+      "error": null
+    },
+    {
+      "case": "stripped_ds",
+      "expected": "failed",
+      "actual": "not_supported",
+      "category": "bogus",
+      "correct": false,
+      "queries": 2,
+      "error": null
+    },
+    {
+      "case": "wrong_signer",
+      "expected": "failed",
+      "actual": "verified",
+      "category": "bogus",
+      "correct": false,
+      "queries": 4,
+      "error": null
+    },
+    {
+      "case": "cname",
+      "expected": "verified",
+      "actual": "verified",
+      "category": "signed_cname",
+      "correct": true,
+      "queries": 8,
+      "error": null
+    },
+    {
+      "case": "cname_tampered",
+      "expected": "failed",
+      "actual": "failed",
+      "category": "bogus",
+      "correct": true,
+      "queries": 4,
+      "error": null
+    },
+    {
+      "case": "cname_loop",
+      "expected": "failed",
+      "actual": "failed",
+      "category": "bogus",
+      "correct": true,
+      "queries": 3911,
+      "error": null
+    },
+    {
+      "case": "nxdomain",
+      "expected": "nxdomain",
+      "actual": "nxdomain",
+      "category": "denial",
+      "correct": true,
+      "queries": 4,
+      "error": null
+    },
+    {
+      "case": "irrelevant_nsec",
+      "expected": "failed",
+      "actual": "nxdomain",
+      "category": "bogus",
+      "correct": false,
+      "queries": 4,
+      "error": null
+    },
+    {
+      "case": "missing_wildcard_proof",
+      "expected": "failed",
+      "actual": "nxdomain",
+      "category": "bogus",
+      "correct": false,
+      "queries": 4,
+      "error": null
+    },
+    {
+      "case": "existing_name_denial",
+      "expected": "failed",
+      "actual": "nxdomain",
+      "category": "bogus",
+      "correct": false,
+      "queries": 4,
+      "error": null
+    },
+    {
+      "case": "empty_nonterminal_denial",
+      "expected": "failed",
+      "actual": "nxdomain",
+      "category": "bogus",
+      "correct": false,
+      "queries": 4,
+      "error": null
+    },
+    {
+      "case": "missing_soa_sig",
+      "expected": "failed",
+      "actual": "nxdomain",
+      "category": "bogus",
+      "correct": false,
+      "queries": 4,
+      "error": null
+    },
+    {
+      "case": "tampered_nsec",
+      "expected": "failed",
+      "actual": "nxdomain",
+      "category": "bogus",
+      "correct": false,
+      "queries": 4,
+      "error": null
+    },
+    {
+      "case": "nsec3_valid",
+      "expected": "nxdomain",
+      "actual": "nxdomain",
+      "category": "denial",
+      "correct": true,
+      "queries": 4,
+      "error": null
+    },
+    {
+      "case": "nsec3_irrelevant",
+      "expected": "failed",
+      "actual": "nxdomain",
+      "category": "bogus",
+      "correct": false,
+      "queries": 4,
+      "error": null
+    },
+    {
+      "case": "nsec3_optout",
+      "expected": "failed",
+      "actual": "nxdomain",
+      "category": "bogus",
+      "correct": false,
+      "queries": 4,
+      "error": null
+    },
+    {
+      "case": "unsigned_nsec_with_ds",
+      "expected": "failed",
+      "actual": "not_supported",
+      "category": "bogus",
+      "correct": false,
+      "queries": 2,
+      "error": null
+    },
+    {
+      "case": "unsigned_nsec_without_ns",
+      "expected": "failed",
+      "actual": "not_supported",
+      "category": "bogus",
+      "correct": false,
+      "queries": 2,
+      "error": null
+    },
+    {
+      "case": "unsigned_nsec_with_soa",
+      "expected": "failed",
+      "actual": "not_supported",
+      "category": "bogus",
+      "correct": false,
+      "queries": 2,
+      "error": null
+    },
+    {
+      "case": "wildcard_without_proof",
+      "expected": "failed",
+      "actual": "verified",
+      "category": "bogus",
+      "correct": false,
+      "queries": 4,
+      "error": null
+    },
+    {
+      "case": "delegation_nsec_denial",
+      "expected": "failed",
+      "actual": "nxdomain",
+      "category": "bogus",
+      "correct": false,
+      "queries": 4,
+      "error": null
+    }
+  ],
+  "summary": {
+    "classification": {
+      "numerator": 15,
+      "denominator": 32,
+      "percent": 46.875
+    },
+    "bogus_rejection": {
+      "numerator": 9,
+      "denominator": 26,
+      "percent": 34.61538461538461
+    },
+    "false_acceptance": {
+      "numerator": 17,
+      "denominator": 26,
+      "percent": 65.38461538461539
+    }
+  }
+}

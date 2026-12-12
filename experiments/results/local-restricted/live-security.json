@@ -1,0 +1,1612 @@
+[
+  {
+    "domain": "cloudflare.com",
+    "expected": null,
+    "custom": {
+      "domain": "cloudflare.com",
+      "type": "A",
+      "mode": "validating",
+      "status": "failed",
+      "error": null,
+      "elapsed_ms": 0.6879169959574938,
+      "queries": 13,
+      "events": [
+        {
+          "server": "198.41.0.4",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "199.9.14.201",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.33.4.12",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "199.7.91.13",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.203.230.10",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.5.5.241",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.112.36.4",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "198.97.190.53",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.36.148.17",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.58.128.30",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "193.0.14.129",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "199.7.83.42",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "202.12.27.33",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        }
+      ],
+      "records": [],
+      "terminal_owner": "cloudflare.com.",
+      "structural": true,
+      "answer_kind": "failed",
+      "authenticated_data": false,
+      "cache": "none in client"
+    },
+    "reference": {
+      "domain": "cloudflare.com",
+      "type": "A",
+      "mode": "reference",
+      "status": "error",
+      "error": "PermissionError(1, 'Operation not permitted')",
+      "elapsed_ms": 0.11266599176451564,
+      "queries": 1,
+      "events": [
+        {
+          "server": "8.8.8.8",
+          "transport": "udp",
+          "qname": "cloudflare.com.",
+          "qtype": "A",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        }
+      ],
+      "records": [],
+      "terminal_owner": "cloudflare.com.",
+      "structural": true,
+      "answer_kind": "error",
+      "authenticated_data": false,
+      "cache": "none in client; upstream cache uncontrolled"
+    },
+    "checking_disabled_reference": {
+      "domain": "cloudflare.com",
+      "type": "A",
+      "mode": "reference_cd",
+      "status": "error",
+      "error": "PermissionError(1, 'Operation not permitted')",
+      "elapsed_ms": 0.11787499533966184,
+      "queries": 1,
+      "events": [
+        {
+          "server": "8.8.8.8",
+          "transport": "udp",
+          "qname": "cloudflare.com.",
+          "qtype": "A",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        }
+      ],
+      "records": [],
+      "terminal_owner": "cloudflare.com.",
+      "structural": true,
+      "answer_kind": "error",
+      "authenticated_data": false,
+      "cache": "none in client; upstream cache uncontrolled"
+    },
+    "correct": false
+  },
+  {
+    "domain": "dnssec.works",
+    "expected": null,
+    "custom": {
+      "domain": "dnssec.works",
+      "type": "A",
+      "mode": "validating",
+      "status": "failed",
+      "error": null,
+      "elapsed_ms": 0.6412079965230078,
+      "queries": 13,
+      "events": [
+        {
+          "server": "198.41.0.4",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "199.9.14.201",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.33.4.12",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "199.7.91.13",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.203.230.10",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.5.5.241",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.112.36.4",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "198.97.190.53",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.36.148.17",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.58.128.30",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "193.0.14.129",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "199.7.83.42",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "202.12.27.33",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        }
+      ],
+      "records": [],
+      "terminal_owner": "dnssec.works.",
+      "structural": true,
+      "answer_kind": "failed",
+      "authenticated_data": false,
+      "cache": "none in client"
+    },
+    "reference": {
+      "domain": "dnssec.works",
+      "type": "A",
+      "mode": "reference",
+      "status": "error",
+      "error": "PermissionError(1, 'Operation not permitted')",
+      "elapsed_ms": 0.0938749872148037,
+      "queries": 1,
+      "events": [
+        {
+          "server": "8.8.8.8",
+          "transport": "udp",
+          "qname": "dnssec.works.",
+          "qtype": "A",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        }
+      ],
+      "records": [],
+      "terminal_owner": "dnssec.works.",
+      "structural": true,
+      "answer_kind": "error",
+      "authenticated_data": false,
+      "cache": "none in client; upstream cache uncontrolled"
+    },
+    "checking_disabled_reference": {
+      "domain": "dnssec.works",
+      "type": "A",
+      "mode": "reference_cd",
+      "status": "error",
+      "error": "PermissionError(1, 'Operation not permitted')",
+      "elapsed_ms": 0.09408401092514396,
+      "queries": 1,
+      "events": [
+        {
+          "server": "8.8.8.8",
+          "transport": "udp",
+          "qname": "dnssec.works.",
+          "qtype": "A",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        }
+      ],
+      "records": [],
+      "terminal_owner": "dnssec.works.",
+      "structural": true,
+      "answer_kind": "error",
+      "authenticated_data": false,
+      "cache": "none in client; upstream cache uncontrolled"
+    },
+    "correct": false
+  },
+  {
+    "domain": "ietf.org",
+    "expected": null,
+    "custom": {
+      "domain": "ietf.org",
+      "type": "A",
+      "mode": "validating",
+      "status": "failed",
+      "error": null,
+      "elapsed_ms": 0.6275410123635083,
+      "queries": 13,
+      "events": [
+        {
+          "server": "198.41.0.4",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "199.9.14.201",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.33.4.12",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "199.7.91.13",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.203.230.10",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.5.5.241",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.112.36.4",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "198.97.190.53",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.36.148.17",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.58.128.30",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "193.0.14.129",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "199.7.83.42",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "202.12.27.33",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        }
+      ],
+      "records": [],
+      "terminal_owner": "ietf.org.",
+      "structural": true,
+      "answer_kind": "failed",
+      "authenticated_data": false,
+      "cache": "none in client"
+    },
+    "reference": {
+      "domain": "ietf.org",
+      "type": "A",
+      "mode": "reference",
+      "status": "error",
+      "error": "PermissionError(1, 'Operation not permitted')",
+      "elapsed_ms": 0.09637500625103712,
+      "queries": 1,
+      "events": [
+        {
+          "server": "8.8.8.8",
+          "transport": "udp",
+          "qname": "ietf.org.",
+          "qtype": "A",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        }
+      ],
+      "records": [],
+      "terminal_owner": "ietf.org.",
+      "structural": true,
+      "answer_kind": "error",
+      "authenticated_data": false,
+      "cache": "none in client; upstream cache uncontrolled"
+    },
+    "checking_disabled_reference": {
+      "domain": "ietf.org",
+      "type": "A",
+      "mode": "reference_cd",
+      "status": "error",
+      "error": "PermissionError(1, 'Operation not permitted')",
+      "elapsed_ms": 0.08837500354275107,
+      "queries": 1,
+      "events": [
+        {
+          "server": "8.8.8.8",
+          "transport": "udp",
+          "qname": "ietf.org.",
+          "qtype": "A",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        }
+      ],
+      "records": [],
+      "terminal_owner": "ietf.org.",
+      "structural": true,
+      "answer_kind": "error",
+      "authenticated_data": false,
+      "cache": "none in client; upstream cache uncontrolled"
+    },
+    "correct": false
+  },
+  {
+    "domain": "nic.cz",
+    "expected": null,
+    "custom": {
+      "domain": "nic.cz",
+      "type": "A",
+      "mode": "validating",
+      "status": "failed",
+      "error": null,
+      "elapsed_ms": 0.6305419956333935,
+      "queries": 13,
+      "events": [
+        {
+          "server": "198.41.0.4",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "199.9.14.201",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.33.4.12",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "199.7.91.13",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.203.230.10",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.5.5.241",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.112.36.4",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "198.97.190.53",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.36.148.17",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.58.128.30",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "193.0.14.129",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "199.7.83.42",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "202.12.27.33",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        }
+      ],
+      "records": [],
+      "terminal_owner": "nic.cz.",
+      "structural": true,
+      "answer_kind": "failed",
+      "authenticated_data": false,
+      "cache": "none in client"
+    },
+    "reference": {
+      "domain": "nic.cz",
+      "type": "A",
+      "mode": "reference",
+      "status": "error",
+      "error": "PermissionError(1, 'Operation not permitted')",
+      "elapsed_ms": 0.08929200703278184,
+      "queries": 1,
+      "events": [
+        {
+          "server": "8.8.8.8",
+          "transport": "udp",
+          "qname": "nic.cz.",
+          "qtype": "A",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        }
+      ],
+      "records": [],
+      "terminal_owner": "nic.cz.",
+      "structural": true,
+      "answer_kind": "error",
+      "authenticated_data": false,
+      "cache": "none in client; upstream cache uncontrolled"
+    },
+    "checking_disabled_reference": {
+      "domain": "nic.cz",
+      "type": "A",
+      "mode": "reference_cd",
+      "status": "error",
+      "error": "PermissionError(1, 'Operation not permitted')",
+      "elapsed_ms": 0.08820797665975988,
+      "queries": 1,
+      "events": [
+        {
+          "server": "8.8.8.8",
+          "transport": "udp",
+          "qname": "nic.cz.",
+          "qtype": "A",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        }
+      ],
+      "records": [],
+      "terminal_owner": "nic.cz.",
+      "structural": true,
+      "answer_kind": "error",
+      "authenticated_data": false,
+      "cache": "none in client; upstream cache uncontrolled"
+    },
+    "correct": false
+  },
+  {
+    "domain": "verisign.com",
+    "expected": null,
+    "custom": {
+      "domain": "verisign.com",
+      "type": "A",
+      "mode": "validating",
+      "status": "failed",
+      "error": null,
+      "elapsed_ms": 0.6388750043697655,
+      "queries": 13,
+      "events": [
+        {
+          "server": "198.41.0.4",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "199.9.14.201",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.33.4.12",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "199.7.91.13",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.203.230.10",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.5.5.241",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.112.36.4",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "198.97.190.53",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.36.148.17",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.58.128.30",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "193.0.14.129",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "199.7.83.42",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "202.12.27.33",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        }
+      ],
+      "records": [],
+      "terminal_owner": "verisign.com.",
+      "structural": true,
+      "answer_kind": "failed",
+      "authenticated_data": false,
+      "cache": "none in client"
+    },
+    "reference": {
+      "domain": "verisign.com",
+      "type": "A",
+      "mode": "reference",
+      "status": "error",
+      "error": "PermissionError(1, 'Operation not permitted')",
+      "elapsed_ms": 0.09145902004092932,
+      "queries": 1,
+      "events": [
+        {
+          "server": "8.8.8.8",
+          "transport": "udp",
+          "qname": "verisign.com.",
+          "qtype": "A",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        }
+      ],
+      "records": [],
+      "terminal_owner": "verisign.com.",
+      "structural": true,
+      "answer_kind": "error",
+      "authenticated_data": false,
+      "cache": "none in client; upstream cache uncontrolled"
+    },
+    "checking_disabled_reference": {
+      "domain": "verisign.com",
+      "type": "A",
+      "mode": "reference_cd",
+      "status": "error",
+      "error": "PermissionError(1, 'Operation not permitted')",
+      "elapsed_ms": 0.09616598254069686,
+      "queries": 1,
+      "events": [
+        {
+          "server": "8.8.8.8",
+          "transport": "udp",
+          "qname": "verisign.com.",
+          "qtype": "A",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        }
+      ],
+      "records": [],
+      "terminal_owner": "verisign.com.",
+      "structural": true,
+      "answer_kind": "error",
+      "authenticated_data": false,
+      "cache": "none in client; upstream cache uncontrolled"
+    },
+    "correct": false
+  },
+  {
+    "domain": "google.com",
+    "expected": null,
+    "custom": {
+      "domain": "google.com",
+      "type": "A",
+      "mode": "validating",
+      "status": "failed",
+      "error": null,
+      "elapsed_ms": 0.6315830105450004,
+      "queries": 13,
+      "events": [
+        {
+          "server": "198.41.0.4",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "199.9.14.201",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.33.4.12",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "199.7.91.13",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.203.230.10",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.5.5.241",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.112.36.4",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "198.97.190.53",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.36.148.17",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.58.128.30",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "193.0.14.129",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "199.7.83.42",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "202.12.27.33",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        }
+      ],
+      "records": [],
+      "terminal_owner": "google.com.",
+      "structural": true,
+      "answer_kind": "failed",
+      "authenticated_data": false,
+      "cache": "none in client"
+    },
+    "reference": {
+      "domain": "google.com",
+      "type": "A",
+      "mode": "reference",
+      "status": "error",
+      "error": "PermissionError(1, 'Operation not permitted')",
+      "elapsed_ms": 0.08962498395703733,
+      "queries": 1,
+      "events": [
+        {
+          "server": "8.8.8.8",
+          "transport": "udp",
+          "qname": "google.com.",
+          "qtype": "A",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        }
+      ],
+      "records": [],
+      "terminal_owner": "google.com.",
+      "structural": true,
+      "answer_kind": "error",
+      "authenticated_data": false,
+      "cache": "none in client; upstream cache uncontrolled"
+    },
+    "checking_disabled_reference": {
+      "domain": "google.com",
+      "type": "A",
+      "mode": "reference_cd",
+      "status": "error",
+      "error": "PermissionError(1, 'Operation not permitted')",
+      "elapsed_ms": 0.08920900290831923,
+      "queries": 1,
+      "events": [
+        {
+          "server": "8.8.8.8",
+          "transport": "udp",
+          "qname": "google.com.",
+          "qtype": "A",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        }
+      ],
+      "records": [],
+      "terminal_owner": "google.com.",
+      "structural": true,
+      "answer_kind": "error",
+      "authenticated_data": false,
+      "cache": "none in client; upstream cache uncontrolled"
+    },
+    "correct": false
+  },
+  {
+    "domain": "github.com",
+    "expected": null,
+    "custom": {
+      "domain": "github.com",
+      "type": "A",
+      "mode": "validating",
+      "status": "failed",
+      "error": null,
+      "elapsed_ms": 0.6354159850161523,
+      "queries": 13,
+      "events": [
+        {
+          "server": "198.41.0.4",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "199.9.14.201",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.33.4.12",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "199.7.91.13",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.203.230.10",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.5.5.241",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.112.36.4",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "198.97.190.53",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.36.148.17",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.58.128.30",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "193.0.14.129",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "199.7.83.42",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "202.12.27.33",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        }
+      ],
+      "records": [],
+      "terminal_owner": "github.com.",
+      "structural": true,
+      "answer_kind": "failed",
+      "authenticated_data": false,
+      "cache": "none in client"
+    },
+    "reference": {
+      "domain": "github.com",
+      "type": "A",
+      "mode": "reference",
+      "status": "error",
+      "error": "PermissionError(1, 'Operation not permitted')",
+      "elapsed_ms": 0.0880839943420142,
+      "queries": 1,
+      "events": [
+        {
+          "server": "8.8.8.8",
+          "transport": "udp",
+          "qname": "github.com.",
+          "qtype": "A",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        }
+      ],
+      "records": [],
+      "terminal_owner": "github.com.",
+      "structural": true,
+      "answer_kind": "error",
+      "authenticated_data": false,
+      "cache": "none in client; upstream cache uncontrolled"
+    },
+    "checking_disabled_reference": {
+      "domain": "github.com",
+      "type": "A",
+      "mode": "reference_cd",
+      "status": "error",
+      "error": "PermissionError(1, 'Operation not permitted')",
+      "elapsed_ms": 0.08979099220596254,
+      "queries": 1,
+      "events": [
+        {
+          "server": "8.8.8.8",
+          "transport": "udp",
+          "qname": "github.com.",
+          "qtype": "A",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        }
+      ],
+      "records": [],
+      "terminal_owner": "github.com.",
+      "structural": true,
+      "answer_kind": "error",
+      "authenticated_data": false,
+      "cache": "none in client; upstream cache uncontrolled"
+    },
+    "correct": false
+  },
+  {
+    "domain": "dnssec-failed.org",
+    "expected": null,
+    "custom": {
+      "domain": "dnssec-failed.org",
+      "type": "A",
+      "mode": "validating",
+      "status": "failed",
+      "error": null,
+      "elapsed_ms": 0.6362499843817204,
+      "queries": 13,
+      "events": [
+        {
+          "server": "198.41.0.4",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "199.9.14.201",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.33.4.12",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "199.7.91.13",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.203.230.10",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.5.5.241",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.112.36.4",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "198.97.190.53",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.36.148.17",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.58.128.30",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "193.0.14.129",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "199.7.83.42",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "202.12.27.33",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        }
+      ],
+      "records": [],
+      "terminal_owner": "dnssec-failed.org.",
+      "structural": true,
+      "answer_kind": "failed",
+      "authenticated_data": false,
+      "cache": "none in client"
+    },
+    "reference": {
+      "domain": "dnssec-failed.org",
+      "type": "A",
+      "mode": "reference",
+      "status": "error",
+      "error": "PermissionError(1, 'Operation not permitted')",
+      "elapsed_ms": 0.09445802425034344,
+      "queries": 1,
+      "events": [
+        {
+          "server": "8.8.8.8",
+          "transport": "udp",
+          "qname": "dnssec-failed.org.",
+          "qtype": "A",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        }
+      ],
+      "records": [],
+      "terminal_owner": "dnssec-failed.org.",
+      "structural": true,
+      "answer_kind": "error",
+      "authenticated_data": false,
+      "cache": "none in client; upstream cache uncontrolled"
+    },
+    "checking_disabled_reference": {
+      "domain": "dnssec-failed.org",
+      "type": "A",
+      "mode": "reference_cd",
+      "status": "error",
+      "error": "PermissionError(1, 'Operation not permitted')",
+      "elapsed_ms": 0.09458398562856019,
+      "queries": 1,
+      "events": [
+        {
+          "server": "8.8.8.8",
+          "transport": "udp",
+          "qname": "dnssec-failed.org.",
+          "qtype": "A",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        }
+      ],
+      "records": [],
+      "terminal_owner": "dnssec-failed.org.",
+      "structural": true,
+      "answer_kind": "error",
+      "authenticated_data": false,
+      "cache": "none in client; upstream cache uncontrolled"
+    },
+    "correct": false
+  },
+  {
+    "domain": "nonexistent-resume-test.cloudflare.com",
+    "expected": null,
+    "custom": {
+      "domain": "nonexistent-resume-test.cloudflare.com",
+      "type": "A",
+      "mode": "validating",
+      "status": "failed",
+      "error": null,
+      "elapsed_ms": 0.6566670199390501,
+      "queries": 13,
+      "events": [
+        {
+          "server": "198.41.0.4",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "199.9.14.201",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.33.4.12",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "199.7.91.13",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.203.230.10",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.5.5.241",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.112.36.4",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "198.97.190.53",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.36.148.17",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.58.128.30",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "193.0.14.129",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "199.7.83.42",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "202.12.27.33",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        }
+      ],
+      "records": [],
+      "terminal_owner": "nonexistent-resume-test.cloudflare.com.",
+      "structural": true,
+      "answer_kind": "failed",
+      "authenticated_data": false,
+      "cache": "none in client"
+    },
+    "reference": {
+      "domain": "nonexistent-resume-test.cloudflare.com",
+      "type": "A",
+      "mode": "reference",
+      "status": "error",
+      "error": "PermissionError(1, 'Operation not permitted')",
+      "elapsed_ms": 0.12487501953728497,
+      "queries": 1,
+      "events": [
+        {
+          "server": "8.8.8.8",
+          "transport": "udp",
+          "qname": "nonexistent-resume-test.cloudflare.com.",
+          "qtype": "A",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        }
+      ],
+      "records": [],
+      "terminal_owner": "nonexistent-resume-test.cloudflare.com.",
+      "structural": true,
+      "answer_kind": "error",
+      "authenticated_data": false,
+      "cache": "none in client; upstream cache uncontrolled"
+    },
+    "checking_disabled_reference": {
+      "domain": "nonexistent-resume-test.cloudflare.com",
+      "type": "A",
+      "mode": "reference_cd",
+      "status": "error",
+      "error": "PermissionError(1, 'Operation not permitted')",
+      "elapsed_ms": 0.11974998051300645,
+      "queries": 1,
+      "events": [
+        {
+          "server": "8.8.8.8",
+          "transport": "udp",
+          "qname": "nonexistent-resume-test.cloudflare.com.",
+          "qtype": "A",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        }
+      ],
+      "records": [],
+      "terminal_owner": "nonexistent-resume-test.cloudflare.com.",
+      "structural": true,
+      "answer_kind": "error",
+      "authenticated_data": false,
+      "cache": "none in client; upstream cache uncontrolled"
+    },
+    "correct": false
+  },
+  {
+    "domain": "www.ietf.org",
+    "expected": null,
+    "custom": {
+      "domain": "www.ietf.org",
+      "type": "A",
+      "mode": "validating",
+      "status": "failed",
+      "error": null,
+      "elapsed_ms": 0.6473329849541187,
+      "queries": 13,
+      "events": [
+        {
+          "server": "198.41.0.4",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "199.9.14.201",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.33.4.12",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "199.7.91.13",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.203.230.10",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.5.5.241",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.112.36.4",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "198.97.190.53",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.36.148.17",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "192.58.128.30",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "193.0.14.129",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "199.7.83.42",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        },
+        {
+          "server": "202.12.27.33",
+          "transport": "udp",
+          "qname": ".",
+          "qtype": "DNSKEY",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        }
+      ],
+      "records": [],
+      "terminal_owner": "www.ietf.org.",
+      "structural": true,
+      "answer_kind": "failed",
+      "authenticated_data": false,
+      "cache": "none in client"
+    },
+    "reference": {
+      "domain": "www.ietf.org",
+      "type": "A",
+      "mode": "reference",
+      "status": "error",
+      "error": "PermissionError(1, 'Operation not permitted')",
+      "elapsed_ms": 0.09766698349267244,
+      "queries": 1,
+      "events": [
+        {
+          "server": "8.8.8.8",
+          "transport": "udp",
+          "qname": "www.ietf.org.",
+          "qtype": "A",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        }
+      ],
+      "records": [],
+      "terminal_owner": "www.ietf.org.",
+      "structural": true,
+      "answer_kind": "error",
+      "authenticated_data": false,
+      "cache": "none in client; upstream cache uncontrolled"
+    },
+    "checking_disabled_reference": {
+      "domain": "www.ietf.org",
+      "type": "A",
+      "mode": "reference_cd",
+      "status": "error",
+      "error": "PermissionError(1, 'Operation not permitted')",
+      "elapsed_ms": 0.09833299554884434,
+      "queries": 1,
+      "events": [
+        {
+          "server": "8.8.8.8",
+          "transport": "udp",
+          "qname": "www.ietf.org.",
+          "qtype": "A",
+          "error": "PermissionError(1, 'Operation not permitted')"
+        }
+      ],
+      "records": [],
+      "terminal_owner": "www.ietf.org.",
+      "structural": true,
+      "answer_kind": "error",
+      "authenticated_data": false,
+      "cache": "none in client; upstream cache uncontrolled"
+    },
+    "correct": false
+  }
+]

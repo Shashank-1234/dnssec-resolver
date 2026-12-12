@@ -1,0 +1,208 @@
+{
+  "resolution": {
+    "A": {
+      "exact": {
+        "numerator": 95,
+        "denominator": 105,
+        "percent": 90.47619047619048
+      },
+      "protocol_structural": {
+        "numerator": 103,
+        "denominator": 105,
+        "percent": 98.0952380952381
+      },
+      "corroborated": {
+        "numerator": 95,
+        "denominator": 105,
+        "percent": 90.47619047619048
+      },
+      "outcomes": {
+        "reference_unavailable": 1,
+        "custom_failure": 0,
+        "corroborated": 95,
+        "indeterminate_or_disagreement": 9
+      }
+    },
+    "AAAA": {
+      "exact": {
+        "numerator": 96,
+        "denominator": 105,
+        "percent": 91.42857142857143
+      },
+      "protocol_structural": {
+        "numerator": 103,
+        "denominator": 105,
+        "percent": 98.0952380952381
+      },
+      "corroborated": {
+        "numerator": 96,
+        "denominator": 105,
+        "percent": 91.42857142857143
+      },
+      "outcomes": {
+        "reference_unavailable": 1,
+        "custom_failure": 0,
+        "corroborated": 96,
+        "indeterminate_or_disagreement": 8
+      }
+    },
+    "MX": {
+      "exact": {
+        "numerator": 103,
+        "denominator": 105,
+        "percent": 98.0952380952381
+      },
+      "protocol_structural": {
+        "numerator": 103,
+        "denominator": 105,
+        "percent": 98.0952380952381
+      },
+      "corroborated": {
+        "numerator": 103,
+        "denominator": 105,
+        "percent": 98.0952380952381
+      },
+      "outcomes": {
+        "reference_unavailable": 1,
+        "custom_failure": 0,
+        "corroborated": 103,
+        "indeterminate_or_disagreement": 1
+      }
+    },
+    "NS": {
+      "exact": {
+        "numerator": 103,
+        "denominator": 105,
+        "percent": 98.0952380952381
+      },
+      "protocol_structural": {
+        "numerator": 103,
+        "denominator": 105,
+        "percent": 98.0952380952381
+      },
+      "corroborated": {
+        "numerator": 103,
+        "denominator": 105,
+        "percent": 98.0952380952381
+      },
+      "outcomes": {
+        "reference_unavailable": 1,
+        "custom_failure": 0,
+        "corroborated": 103,
+        "indeterminate_or_disagreement": 1
+      }
+    },
+    "TXT": {
+      "exact": {
+        "numerator": 103,
+        "denominator": 105,
+        "percent": 98.0952380952381
+      },
+      "protocol_structural": {
+        "numerator": 103,
+        "denominator": 105,
+        "percent": 98.0952380952381
+      },
+      "corroborated": {
+        "numerator": 103,
+        "denominator": 105,
+        "percent": 98.0952380952381
+      },
+      "outcomes": {
+        "reference_unavailable": 1,
+        "custom_failure": 0,
+        "corroborated": 103,
+        "indeterminate_or_disagreement": 1
+      }
+    },
+    "CNAME": {
+      "exact": {
+        "numerator": 103,
+        "denominator": 105,
+        "percent": 98.0952380952381
+      },
+      "protocol_structural": {
+        "numerator": 103,
+        "denominator": 105,
+        "percent": 98.0952380952381
+      },
+      "corroborated": {
+        "numerator": 103,
+        "denominator": 105,
+        "percent": 98.0952380952381
+      },
+      "outcomes": {
+        "reference_unavailable": 1,
+        "custom_failure": 0,
+        "corroborated": 103,
+        "indeterminate_or_disagreement": 1
+      }
+    },
+    "SOA": {
+      "exact": {
+        "numerator": 100,
+        "denominator": 105,
+        "percent": 95.23809523809524
+      },
+      "protocol_structural": {
+        "numerator": 103,
+        "denominator": 105,
+        "percent": 98.0952380952381
+      },
+      "corroborated": {
+        "numerator": 100,
+        "denominator": 105,
+        "percent": 95.23809523809524
+      },
+      "outcomes": {
+        "reference_unavailable": 1,
+        "custom_failure": 0,
+        "corroborated": 100,
+        "indeterminate_or_disagreement": 4
+      }
+    }
+  },
+  "security": {
+    "classification": {
+      "numerator": 6,
+      "denominator": 10,
+      "percent": 60
+    },
+    "independently_labeled": 7,
+    "unlabeled": 3
+  },
+  "performance": {
+    "iterative": {
+      "attempts": 9,
+      "successes": 9,
+      "failures": 0,
+      "successful_latency_median_ms": 228.6434710000549,
+      "successful_latency_p95_ms": 684.7344669999984,
+      "all_attempt_latency_median_ms": 228.6434710000549,
+      "mean_queries_all_attempts": 6.666666666666667
+    },
+    "validating": {
+      "attempts": 9,
+      "successes": 6,
+      "failures": 3,
+      "successful_latency_median_ms": 402.04358100004356,
+      "successful_latency_p95_ms": 646.891991000075,
+      "all_attempt_latency_median_ms": 171.8845699999747,
+      "mean_queries_all_attempts": 7
+    },
+    "reference": {
+      "attempts": 9,
+      "successes": 9,
+      "failures": 0,
+      "successful_latency_median_ms": 22.497153000017533,
+      "successful_latency_p95_ms": 31.304615999943053,
+      "all_attempt_latency_median_ms": 22.497153000017533,
+      "mean_queries_all_attempts": 1
+    },
+    "paired_validation_overhead": {
+      "successful_pairs": 6,
+      "attempted_pairs": 9,
+      "median_ms": -47.84928900005525
+    }
+  }
+}

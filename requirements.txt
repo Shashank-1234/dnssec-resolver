@@ -1,2 +1,2 @@
-dnspython
-matplotlib
+dnspython[dnssec]==2.8.0
+cryptography==46.0.5

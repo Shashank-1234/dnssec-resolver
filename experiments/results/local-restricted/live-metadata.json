@@ -1,0 +1,19 @@
+{
+  "started_utc": "2026-12-12T02:54:39.724736+00:00",
+  "python": "3.14.3",
+  "platform": "macOS-26.0-arm64-arm-64bit-Mach-O",
+  "dnspython": "2.8.0",
+  "cryptography": "46.0.5",
+  "reference": "8.8.8.8",
+  "timeout": 0.5,
+  "budget": 8,
+  "reference_samples": 3,
+  "dataset_sha256": "61d224330a34afb2f9dcaeecc00fbc8eafac4e4a8ea1ce7304c2030d2b6f1c16",
+  "dataset_domains": 105,
+  "cache_policy": "fresh iterative resolution; recursive cache uncontrolled",
+  "source_sha256": {
+    "mydig.py": "0c221f86ab44ba87161061eb5f4a45dd8d6a0a7216fb4c029c3f7e5f0417aa47",
+    "dnssec.py": "6d01ddbfc81e2bc7b34428277a2e59abfe369503572e4400a2668e10806208b0",
+    "experiments/live.py": "5b1efd1794188af1223ac0fd4bfadce32a7881fe2d509792e8c7cb722abd77ca"
+  }
+}
